@@ -350,7 +350,7 @@ class b extends A {
       this.sharedArray.doc.transact(() => {
         for (let n = r.length - 1; n >= 0; n--) {
           const h = this._normalizedEntry(r[n]), o = h.Key;
-          i.has(o) && i.get(o).newValue !== h.Value && this.sharedArray.delete(n);
+          i.has(o) && i.get(o).newValue !== h.Value && this._md5Hash(i.get(o).newValue) !== this._md5Hash(h.Value) && this.sharedArray.delete(n);
         }
       });
     }

@@ -567,7 +567,11 @@
           for (let i = RawChangeLog.length-1; i >= 0; i--) { // backw. for deletion
             const loggedChange = this._normalizedEntry(RawChangeLog[i])
             const Key          = loggedChange.Key
-            if (EventLog.has(Key) && (EventLog.get(Key).newValue !== loggedChange.Value)) {
+            if (
+              EventLog.has(Key) &&
+              (EventLog.get(Key).newValue !== loggedChange.Value) &&
+              (this._md5Hash(EventLog.get(Key).newValue) !== this._md5Hash(loggedChange.Value))
+            ) {                       // compare by contents, not by reference
               this.sharedArray.delete(i)
             }
           }

@@ -463,6 +463,9 @@
 
           switch (true) {
             case ! ('Value' in loggedUpdate):    // log entry defines a deletion
+              if (! KeyIsKnown) {     // remember deletions of yet unknown keys
+                this.localMap.set(Key,loggedUpdate)
+              }
               if (KeyIsKnown) {           // actually delete cached entries only
                 if (this._ChangesCollide(cachedUpdate,loggedUpdate)) {
                 	console.warn(

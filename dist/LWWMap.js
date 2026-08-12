@@ -281,7 +281,7 @@ class b extends A {
         const n = r.Key, h = s.has(n) || this.localMap.has(n), o = h ? s.get(n) || this.localMap.get(n) : void 0;
         switch (!0) {
           case !("Value" in r):
-            if (h) {
+            if (h || this.localMap.set(n, r), h) {
               if (this._ChangesCollide(o, r)) {
                 console.warn(
                   "LWWMap: remotely deleted entry was later modified locally",

@@ -390,7 +390,7 @@
                 this._updateLastTimestampWith(loggedChange.Timestamp)
                 break
               case this._ChangesCollide(cachedChange,loggedChange):
-                console.warn(
+                console.debug(
                   'LWWMap: timestamp mismatch for key "' + Key + '"'
                 )
                 this.sharedArray.delete(i)          // remove obsolete log entry
@@ -408,7 +408,7 @@
                 this._updateLastTimestampWith(loggedChange.Timestamp)
                 break
               case this._ChangesCollide(cachedChange,loggedChange):
-                console.warn(
+                console.debug(
                   'LWWMap: timestamp mismatch for key "' + Key + '"'
                 )
                 this.sharedArray.delete(i)          // remove obsolete log entry

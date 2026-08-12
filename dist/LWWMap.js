@@ -2,7 +2,7 @@ import * as m from "yjs";
 import { Observable as A } from "lib0/observable";
 import T from "blueimp-md5";
 const u = 3e3, _ = 720 * 60 * 60 * 1e3;
-class b extends A {
+class v extends A {
   constructor(e, t = _) {
     if (super(), !isFinite(t) || t <= 0)
       throw new RangeError('LWWMap: "RetentionPeriod" must be a positive finite number');
@@ -237,7 +237,7 @@ class b extends A {
               this.localMap.set(i, a), this._updateLastTimestampWith(a.Timestamp);
               break;
             case this._ChangesCollide(p, a):
-              console.warn(
+              console.debug(
                 'LWWMap: timestamp mismatch for key "' + i + '"'
               ), this.sharedArray.delete(s);
               break;
@@ -250,7 +250,7 @@ class b extends A {
               e.set(i, a), this._updateLastTimestampWith(a.Timestamp);
               break;
             case this._ChangesCollide(p, a):
-              console.warn(
+              console.debug(
                 'LWWMap: timestamp mismatch for key "' + i + '"'
               ), this.sharedArray.delete(s);
               break;
@@ -386,5 +386,5 @@ class b extends A {
   }
 }
 export {
-  b as LWWMap
+  v as LWWMap
 };
